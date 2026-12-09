@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloceTech — Computers, Laptops & Workstations Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar" id="topNavbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo" aria-label="VeloceTech Home">
+        <span class="brand-mark">⚡</span>
+        <span class="brand-text">Veloce<strong>Tech</strong></span>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search laptops, MacBooks, RTX 4090, ThinkPad, CPU..."
+          aria-label="Search computers and laptops"
+        />
+        <button type="button" id="clearSearchBtn" class="icon-clear hidden" title="Clear search">✕</button>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-btn" id="themeToggleBtn" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="wishlistFilterBtn" title="Filter Saved Wishlist">
+          <span>♡</span>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="openCompareNavBtn" title="Compare Selected Hardware">
+          <span>⚖️</span>
+          <span class="badge-count" id="navCompareCount">0</span>
+        </button>
+
+        <button type="button" class="nav-btn cart-btn" id="openCartBtn" title="Open Shopping Cart">
+          <span>🛒</span>
+          <span class="cart-label">Cart</span>
+          <span class="badge-count accent" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="category-bar" aria-label="Product Categories">
+      <div class="container cat-list" id="categoryPills"></div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-pill">🚀 2026 Hardware Lineup • 108 Verified Systems</span>
+        <h1>Next-Gen Laptops, MacBooks & Workstations Built for Speed.</h1>
+        <p>
+          Explore flagship gaming rigs, ultra-thin OLED notebooks, Apple Silicon MacBooks, and ECC workstations.
+          Compare specs side-by-side with automatic best-spec highlights.
+        </p>
+        <div class="hero-cta">
+          <a href="#catalogSection" class="btn btn-primary" id="heroShopBtn">Browse Systems</a>
+          <button type="button" class="btn btn-secondary" id="heroFeaturedCompareBtn">Quick Compare Flagships</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>108</strong><span>Unique Models</span></div>
+          <div><strong>7</strong><span>Categories</span></div>
+          <div><strong>Up to 4</strong><span>Side-by-Side Compare</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1000&q=85&hero=veloce"
+          alt="Flagship Laptop & Workstation Setup"
+          class="hero-img"
+        />
+        <div class="glass-card hero-float-card">
+          <span class="float-tag">FLAGSHIP PICK</span>
+          <strong>ROG Strix Scar 18 • RTX 4090</strong>
+          <small>64GB DDR5 • 2TB NVMe • 240Hz Mini-LED</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-layout" id="catalogSection">
+    <aside class="filters-panel" id="filtersPanel">
+      <div class="filters-header">
+        <h2>Filters</h2>
+        <button type="button" class="link-btn" id="resetFiltersBtn">Reset All</button>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label-row">
+          <label for="priceRange">Max Price</label>
+          <span class="price-readout" id="priceReadout">$6,500</span>
+        </div>
+        <input type="range" id="priceRange" min="700" max="6500" step="50" value="6500" />
+        <div class="range-bounds">
+          <span>$700</span>
+          <span>$6,500+</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-title">RAM Memory</span>
+        <div class="ram-grid" id="ramFilterGroup">
+          <button type="button" class="chip-btn active" data-ram="ALL">Any</button>
+          <button type="button" class="chip-btn" data-ram="8GB">8GB</button>
+          <button type="button" class="chip-btn" data-ram="16GB">16GB</button>
+          <button type="button" class="chip-btn" data-ram="32GB">32GB</button>
+          <button type="button" class="chip-btn" data-ram="64GB+">64GB+</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-title">Brands</span>
+        <div class="brand-list" id="brandFilterList"></div>
+      </div>
+    </aside>
+
+    <section class="catalog-area">
+      <div class="toolbar">
+        <div class="results-info">
+          <h2 id="catalogHeading">All Systems</h2>
+          <span id="resultsCount">Showing 0 products</span>
+        </div>
+
+        <div class="toolbar-controls">
+          <button type="button" class="btn btn-outline mobile-filter-toggle" id="mobileFilterBtn">
+            🎛️ Filters
+          </button>
+
+          <label class="sort-control">
+            <span>Sort:</span>
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+            </select>
+          </label>
+
+          <label class="sort-control">
+            <span>Per Page:</span>
+            <select id="perPageSelect" aria-label="Items per page">
+              <option value="12">12</option>
+              <option value="24" selected>24</option>
+              <option value="36">36</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="active-filters-bar hidden" id="activeFiltersBar"></div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🖥️</div>
+        <h3>No matching systems found</h3>
+        <p>Try adjusting your search query, price range, RAM filter, or brand selection.</p>
+        <button type="button" class="btn btn-primary" id="emptyResetBtn">Clear All Filters</button>
+      </div>
+
+      <div class="pagination-bar" id="paginationBar"></div>
+    </section>
+  </main>
+
+  <div class="compare-tray hidden" id="compareTray">
+    <div class="container compare-tray-inner">
+      <div class="compare-tray-left">
+        <span class="compare-tray-title">Compare (<span id="compareTrayCount">0</span>/4)</span>
+        <div class="compare-slots" id="compareSlots"></div>
+      </div>
+      <div class="compare-tray-actions">
+        <button type="button" class="btn btn-ghost" id="clearCompareBtn">Clear</button>
+        <button type="button" class="btn btn-primary" id="openCompareModalBtn" disabled>Compare Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" data-close-modal="quickViewModal" aria-label="Close modal">✕</button>
+      <div class="qv-body" id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-header-bar">
+        <div>
+          <h2 id="compareModalTitle">Side-by-Side Hardware Comparison</h2>
+          <p class="muted-text">Green highlights indicate standout price or top specification in each row.</p>
+        </div>
+        <button type="button" class="modal-close-inline" data-close-modal="compareModal" aria-label="Close comparison">✕</button>
+      </div>
+      <div class="compare-table-wrap" id="compareTableContainer"></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop hidden" id="cartDrawer">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="drawer-header">
+        <h2>Your Cart (<span id="drawerCartCount">0</span>)</h2>
+        <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
+      </div>
+
+      <div class="drawer-items" id="cartItemsContainer"></div>
+
+      <div class="drawer-footer" id="cartFooter">
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Promo code (try TECH10)" aria-label="Promo code" />
+          <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Apply</button>
+        </div>
+        <p class="promo-msg" id="promoMessage"></p>
+
+        <div class="summary-lines">
+          <div class="summary-line"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+          <div class="summary-line discount-line hidden" id="discountRow">
+            <span>Discount (10%)</span><strong id="cartDiscount">-$0.00</strong>
+          </div>
+          <div class="summary-line"><span>Estimated Tax (8%)</span><strong id="cartTax">$0.00</strong></div>
+          <div class="summary-line total-line"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+        <div class="checkout-success hidden" id="checkoutSuccess">
+          ✅ Order placed! Thank you for shopping with VeloceTech.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>VeloceTech</strong> — Pure HTML5, CSS3 & Vanilla JS Hardware Storefront.
+      </div>
+      <div class="muted-text">Unique hardware entries • Zero duplicate image URLs • Automatic fallback protection.</div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
